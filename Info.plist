@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>org.beep-away.cli</string>
+    <key>CFBundleName</key>
+    <string>beep-away</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>beep-away uses the microphone to detect and mute chirps in your calls.</string>
+</dict>
+</plist>

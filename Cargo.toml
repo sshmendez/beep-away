@@ -1,0 +1,30 @@
+[package]
+name = "beep-away"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "A virtual microphone that mutes smoke-alarm chirps on Linux and macOS"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/sshmendez/beep-away"
+exclude = ["/dist/"]
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+ctrlc = { version = "3.4", features = ["termination"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nix = { version = "0.32", features = ["poll", "user"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cpal = "0.17.3"
+ringbuf = "0.4.8"
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/{ name }-v{ version }-{ target }.tar.gz"
+pkg-fmt = "tgz"
+bin-dir = "{ bin }"
+
+[profile.release]
+strip = true
